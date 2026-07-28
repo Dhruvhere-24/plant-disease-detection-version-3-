@@ -1,0 +1,4 @@
+run on Powershell {
+    create evn : & "C:\my installations here\python 3.12\python.exe" -m venv plntv2
+    activate : .\plntv2\Scripts\Activate.ps1
+}

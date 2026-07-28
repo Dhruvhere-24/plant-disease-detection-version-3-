@@ -1,0 +1,390 @@
+/*
+ * PlantDoc — Base Styles
+ * Contains: CSS variables (dark/light themes), reset, layout, typography, animations.
+ * 
+ * THEME SYSTEM:
+ * - Dark theme is default (class="dark" on <html>)
+ * - Light theme activated by adding class="light"
+ * - Color palette uses oklch for consistent perception
+ */
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES — DARK THEME (Default)
+   ============================================================ */
+:root {
+    /* Spacing & Radius */
+    --radius: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.25rem;
+
+    /* Font */
+    --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+    /* Transitions */
+    --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.32, 1);
+}
+
+/* ============================================================
+   DARK THEME COLORS (Default)
+   ============================================================ */
+.dark {
+    --background: oklch(16% 0.02 150);
+    --foreground: oklch(96% 0.02 140);
+    --card: oklch(20% 0.03 150);
+    --card-foreground: oklch(96% 0.02 140);
+    --muted-foreground: oklch(70% 0.05 145);
+    --border: oklch(28% 0.04 150);
+    --accent: oklch(30% 0.08 150);
+    --primary: oklch(85% 0.28 145);
+    --primary-foreground: oklch(15% 0.05 150);
+
+    /* Mode-specific neon colors */
+    --neon: oklch(88% 0.3 142);
+    --neon-diagnose: oklch(82% 0.22 175);
+    --neon-generate: oklch(85% 0.25 110);
+
+    /* Overlay & Video */
+    --bg-overlay: oklch(16% 0.02 150 / 0.70);
+    --header-bg: oklch(16% 0.02 150 / 0.40);
+    --footer-bg: oklch(16% 0.02 150 / 0.80);
+    --input-box-shadow: 0 0 0 1px color-mix(in oklch, var(--neon) 55%, transparent),
+                        0 0 28px color-mix(in oklch, var(--neon) 20%, transparent);
+}
+
+/* ============================================================
+   LIGHT THEME COLORS
+   ============================================================ */
+.light {
+    --background: oklch(98% 0.02 140);
+    --foreground: oklch(20% 0.04 150);
+    --card: oklch(100% 0.01 140);
+    --card-foreground: oklch(20% 0.04 150);
+    --muted-foreground: oklch(45% 0.04 145);
+    --border: oklch(88% 0.03 145);
+    --accent: oklch(90% 0.06 145);
+    --primary: oklch(55% 0.2 145);
+    --primary-foreground: oklch(98% 0.02 140);
+
+    /* Mode-specific neon colors (dimmer for light mode) */
+    --neon: oklch(55% 0.24 145);
+    --neon-diagnose: oklch(55% 0.18 195);
+    --neon-generate: oklch(60% 0.2 115);
+
+    /* Overlay & Video */
+    --bg-overlay: oklch(98% 0.02 140 / 0.75);
+    --header-bg: oklch(98% 0.02 140 / 0.60);
+    --footer-bg: oklch(98% 0.02 140 / 0.85);
+    --input-box-shadow: 0 0 0 1px color-mix(in oklch, var(--neon) 35%, transparent),
+                        0 0 20px color-mix(in oklch, var(--neon) 10%, transparent);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+    line-height: 1.5;
+    overflow: hidden;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: inherit;
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* ============================================================
+   APP LAYOUT — Full-height flex column
+   ============================================================ */
+.app-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    color: var(--foreground);
+}
+
+/* ============================================================
+   BACKGROUND LAYER — Video + Blur Overlay
+   ============================================================ */
+.bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bg-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.60;
+}
+
+.light .bg-video {
+    opacity: 0.70;
+}
+
+.bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--bg-overlay);
+    backdrop-filter: blur(2px);
+}
+
+/* Animated gradient fallback when video is not available */
+@supports not (background: url("vid.mp4")) {
+    .bg-layer {
+        background: linear-gradient(
+            135deg,
+            oklch(18% 0.06 155) 0%,
+            oklch(14% 0.03 140) 40%,
+            oklch(20% 0.05 130) 70%,
+            oklch(12% 0.04 160) 100%
+        );
+        background-size: 400% 400%;
+        animation: gradientShift 15s ease infinite;
+    }
+}
+
+.light .bg-layer {
+    background: linear-gradient(
+        135deg,
+        oklch(95% 0.03 145) 0%,
+        oklch(92% 0.02 135) 40%,
+        oklch(96% 0.03 125) 70%,
+        oklch(90% 0.03 150) 100%
+    );
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.app-header {
+    border-bottom: 1px solid color-mix(in oklch, var(--border) 60%, transparent);
+    background: var(--header-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 10;
+}
+
+.header-inner {
+    max-width: 48rem;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-xl);
+    background: color-mix(in oklch, var(--primary) 15%, transparent);
+    color: var(--primary);
+}
+
+.header-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.header-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+}
+
+.header-subtitle {
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* ============================================================
+   MAIN CHAT AREA
+   ============================================================ */
+.chat-main {
+    flex: 1;
+    overflow-y: auto;
+    max-width: 48rem;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    scroll-behavior: smooth;
+}
+
+/* Scrollbar styling */
+.chat-main::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-main::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-main::-webkit-scrollbar-thumb {
+    background: color-mix(in oklch, var(--border) 80%, transparent);
+    border-radius: 3px;
+}
+
+.chat-main::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklch, var(--muted-foreground) 50%, transparent);
+}
+
+/* ============================================================
+   FOOTER / INPUT AREA
+   ============================================================ */
+.input-footer {
+    border-top: 1px solid color-mix(in oklch, var(--border) 60%, transparent);
+    background: var(--footer-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 10;
+}
+
+.input-footer-inner {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+
+/* Floating leaf animation for icons */
+.leaf-float {
+    animation: leafFloat 4s ease-in-out infinite;
+}
+
+@keyframes leafFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+/* ============================================================
+   THEME TOGGLE ICON TRANSITIONS
+   ============================================================ */
+.theme-toggle {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background: color-mix(in oklch, var(--card) 70%, transparent);
+    backdrop-filter: blur(8px);
+    transition: var(--transition-normal);
+    overflow: hidden;
+}
+
+.theme-toggle:hover {
+    border-color: color-mix(in oklch, var(--primary) 60%, transparent);
+    box-shadow: 0 0 18px color-mix(in oklch, var(--neon) 45%, transparent);
+}
+
+.theme-icon-moon,
+.theme-icon-sun {
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    color: var(--primary);
+    transition: var(--transition-smooth);
+}
+
+/* Dark mode: show moon, hide sun */
+.dark .theme-icon-moon {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+}
+
+.dark .theme-icon-sun {
+    transform: rotate(-90deg) scale(0);
+    opacity: 0;
+}
+
+/* Light mode: show sun, hide moon */
+.light .theme-icon-moon {
+    transform: rotate(90deg) scale(0);
+    opacity: 0;
+}
+
+.light .theme-icon-sun {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 640px) {
+    .header-inner {
+        padding: 0.75rem 0.75rem;
+    }
+
+    .chat-main {
+        padding: 1.25rem 0.75rem;
+    }
+
+    .input-footer-inner {
+        padding: 0.75rem;
+    }
+
+    .header-title {
+        font-size: 1rem;
+    }
+}

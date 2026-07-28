@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantDoc — AI Plant Detection &amp; Care Chat</title>
+    <meta name="description"
+        content="Chat with an AI plant expert. Diagnose diseases from photos, ask care questions, or generate botanical images.">
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+
+    <!-- App Styles -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css/github-markdown.min.css">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="/static/css/components.css">
+    <style>
+        .app-container {
+            height: 700px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="app" class="app-container">
+
+        <!-- ==================== BACKGROUND LAYER ==================== -->
+        <div class="bg-layer">
+            <video class="bg-video" autoplay muted loop playsinline>
+                <source src="/static/assets/leaves-bg.mp4" type="video/mp4">
+                <!-- Fallback: animated gradient if video fails -->
+            </video>
+            <div class="bg-overlay"></div>
+        </div>
+
+        <!-- ==================== HEADER ==================== -->
+        <header class="app-header">
+            <div class="header-inner">
+                <!-- Logo & Title -->
+                <div class="header-left">
+                    <div class="logo-icon leaf-float">
+                        <i data-lucide="leaf" class="icon-leaf"></i>
+                    </div>
+                    <div class="header-text">
+                        <h1 class="header-title">PlantDoc</h1>
+                        <p class="header-subtitle">AI plant detection &amp; care chat</p>
+                    </div>
+                </div>
+
+                <!-- Right: Mode Indicator + Theme Toggle -->
+                <div class="header-right">
+                    <div class="mode-pill" id="modePill">
+                        <i data-lucide="message-square" class="mode-pill-icon"></i>
+                        <span id="modePillText">Text Mode</span>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Switch theme">
+                        <i data-lucide="moon" class="theme-icon-moon" id="iconMoon"></i>
+                        <i data-lucide="sun" class="theme-icon-sun" id="iconSun"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== MAIN CHAT AREA ==================== -->
+        <main class="chat-main" id="chatMain">
+
+            <!-- Welcome Screen (shown when no messages) -->
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-icon leaf-float">
+                    <i data-lucide="leaf" class="icon-leaf-lg"></i>
+                </div>
+                <h2 class="welcome-title">How can I help your garden today?</h2>
+                <p class="welcome-subtitle">Ask, diagnose, or generate — the interface adapts to what you need.</p>
+
+                <!-- Suggestion Cards -->
+                <div class="suggestion-list">
+                    <button class="suggestion-card" data-mode="text"
+                        data-text="Why are my monstera leaves turning yellow?">
+                        <i data-lucide="message-square" class="suggestion-icon mode-text"></i>
+                        <span>Why are my monstera leaves turning yellow?</span>
+                    </button>
+                    <button class="suggestion-card" data-mode="diagnose"
+                        data-text="Attach a photo to diagnose plant disease">
+                        <i data-lucide="stethoscope" class="suggestion-icon mode-diagnose"></i>
+                        <span>Attach a photo to diagnose plant disease</span>
+                    </button>
+                    <button class="suggestion-card" data-mode="generate" data-text="Generate an image of a rare orchid">
+                        <i data-lucide="sparkles" class="suggestion-icon mode-generate"></i>
+                        <span>Generate an image of a rare orchid</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages Container (shown when chat starts) -->
+            <div class="messages-container" id="messagesContainer" style="display: none;">
+                <!-- Messages will be dynamically inserted here -->
+            </div>
+        </main>
+
+        <!-- ==================== FOOTER / INPUT AREA ==================== -->
+        <footer class="input-footer">
+            <div class="input-footer-inner">
+                <!-- Input Box with Neon Glow -->
+                <div class="input-box" id="inputBox">
+                    <!-- Attach Image Button -->
+                    <button class="attach-btn" id="attachBtn" aria-label="Attach image" type="button">
+                        <i data-lucide="image" class="icon-attach"></i>
+                    </button>
+                    <input type="file" id="fileInput" accept="image/*" class="file-input-hidden">
+
+                    <!-- Text Input (auto-resizing textarea) -->
+                    <textarea id="messageInput" rows="1"
+                        placeholder="Ask about a plant, attach a photo, or say 'generate an image of…'"
+                        class="message-input"></textarea>
+
+                    <!-- Send Button -->
+                    <button class="send-btn" id="sendBtn" aria-label="Send" type="button" disabled>
+                        <i data-lucide="send" class="icon-send"></i>
+                    </button>
+                </div>
+
+                <!-- Image Preview (shown when image is attached) -->
+                <div class="image-preview" id="imagePreview" style="display: none;">
+                    <div class="image-preview-inner">
+                        <img id="previewImg" src="" alt="Preview">
+                        <button class="image-preview-remove" id="removeImageBtn" aria-label="Remove image">
+                            <i data-lucide="x" class="icon-remove"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mode Hint -->
+                <p class="mode-hint">
+                    Mode auto-switches:
+                    <span class="mode-text">text</span> ·
+                    <span class="mode-diagnose">diagnose (attach image)</span> ·
+                    <span class="mode-generate">generate (say "generate/draw…")</span>
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Markdown + App JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js" defer></script>
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>
