@@ -2,6 +2,10 @@
 
 An AI-powered web application designed to detect plant diseases and provide intelligent assistance using Machine Learning, Deep Learning, and Generative AI.
 
+## 🎥 Project Demo
+
+[![Watch Demo](https://img.shields.io/badge/▶-Watch_Project_Demo-green?style=for-the-badge)](https://github.com/Dhruvhere-24/plant-disease-detection-version-3-/blob/main/plant%20v3%20%28Demo%29.mp4)
+
 ## 🚀 Features
 
 - **Plant Disease Detection:** Predicts plant diseases from uploaded leaf images.
